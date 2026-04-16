@@ -260,9 +260,15 @@ if imp_df is not None and not imp_df.empty:
         color="#1f77b4",
         height=0.6,
     )
-    ax.bar_label(bars, fmt="%.4f", padding=6, fontsize=9, color="white")
+    xlim_max = imp_df["importance"].max() * 1.25
+    min_x = xlim_max * 0.02
+    for bar in bars:
+        w = bar.get_width()
+        y = bar.get_y() + bar.get_height() / 2
+        ax.text(max(w, min_x) + xlim_max * 0.005, y, f"{w:.4f}",
+                va="center", ha="left", fontsize=9, color="white")
     ax.set_xlabel("Tunability (Shapley value)", color="white")
-    ax.set_xlim(0, imp_df["importance"].max() * 1.25)
+    ax.set_xlim(0, xlim_max)
     ax.spines[["top", "right", "left", "bottom"]].set_color("white")
     ax.tick_params(axis="both", colors="white", labelsize=10)
     ax.xaxis.label.set_color("white")
