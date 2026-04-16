@@ -1,0 +1,9 @@
+streamlit>=1.32.0
+smac>=2.2.0
+hypershap>=0.0.6
+scikit-learn>=1.4.0
+pandas>=2.0.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+ConfigSpace>=1.0.0
+numba<0.63
